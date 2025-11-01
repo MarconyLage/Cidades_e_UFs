@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Sistema de Autenticação{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <svg class="lock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <h1>Bem-vindo</h1>
+            <p>Faça login para continuar</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('login') }}" class="login-form">
+            <div class="form-group">
+                <label for="usuario">Usuário</label>
+                <input 
+                    type="text" 
+                    id="usuario" 
+                    name="usuario" 
+                    placeholder="Digite seu usuário"
+                    required 
+                    autofocus
+                    autocomplete="username"
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input 
+                    type="password" 
+                    id="senha" 
+                    name="senha" 
+                    placeholder="Digite sua senha"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+            
+            <button type="submit" class="btn-login">
+                Entrar
+            </button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Sistema de Autenticação Flask + MongoDB</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
